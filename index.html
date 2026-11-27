@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הטיול לרומא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel: warm, clear, the working parts first
+   IDEA a Roman street at dusk; the trip folder you carry: packing, days, tickets, notes, weather
+   PICTURE skyline band (Colosseum, dome, stone pines); sun climbs as you pack; weather as range bars
+   COLOUR white ground, pompeian red #9e2a1f, ochre #e8a33d, pine green for trees only
+   TYPE Suez One display + Rubik text
+   LAYOUT skyline band, sticky tab bar, one view at a time; cards two-up on laptop, one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17110f);--ink:light-dark(#21140f,#f6ece4);--soft:light-dark(#6d5a50,#b9a89c);--red:light-dark(#9e2a1f,#e0614f);--ochre:light-dark(#e8a33d,#f0b75a);--line:light-dark(#eadfd6,#33261f);--card:light-dark(#fff,#1f1713);--tint:light-dark(#fbf1e6,#261c17);--cold:light-dark(#3c6fb0,#7fa6dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+.hero{position:relative;background:linear-gradient(light-dark(#f7c77a,#3a1d22),light-dark(#f2a65e,#6b2b22));overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(150px,22vw,210px)}
+.head{position:absolute;inset:0 0 auto 0;padding:clamp(16px,3vw,30px) max(5vw,16px)}
+h1{font:400 clamp(32px,5vw,46px)/1.05 "Suez One",Rubik,serif;margin:0;color:light-dark(#3b120c,#fff3e8)}
+.sub{margin:6px 0 0;color:light-dark(#5a2a1c,#f3d6c4);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--red);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto;align-items:center}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:7px 14px;border-radius:20px;min-height:38px;display:flex;align-items:center}
+nav a[aria-current=page]{background:#fff;color:var(--red)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+#status{flex:none;margin-inline-start:auto;color:rgba(255,255,255,.85);font-size:13px;white-space:nowrap}
+.view{display:none;max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.view.on{display:block}
+h2.vt{font:400 26px/1.15 "Suez One",Rubik,serif;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h3{margin:0;padding:12px 16px;font:400 20px/1.2 "Suez One",Rubik,serif;background:var(--tint);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3 small{font:500 13px Rubik,sans-serif;color:var(--soft);white-space:nowrap}
+.card.done h3{color:var(--red)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.meter{flex:1 1 180px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);border-radius:6px;transition:width .35s}
+.count{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{font:500 14px Rubik,sans-serif;color:var(--red);background:var(--card);border:1px solid var(--line);border-radius:20px;min-height:38px;padding:0 14px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.main{background:var(--ochre);border-color:var(--ochre);color:#2a1608}
+ul{list-style:none;margin:0;padding:4px 0}
+li{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px;padding-inline-end:10px}
+li:first-child{border-top:0}
+label.it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 16px;cursor:pointer;min-height:44px}
+label.it:hover{background:var(--tint)}
+input[type=checkbox]{appearance:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--soft);border-radius:7px;display:grid;place-content:center;cursor:pointer;background:var(--card)}
+input[type=checkbox]::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .15s}
+input[type=checkbox]:checked{background:var(--red);border-color:var(--red)}
+input[type=checkbox]:checked::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.name{font-weight:500}
+.note{display:block;font-size:13px;color:var(--soft);font-weight:400}
+li.on .name{text-decoration:line-through;color:var(--soft)}
+body.hide li.on{display:none}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.step button{width:34px;height:34px;border:0;background:none;color:var(--red);font:600 18px/1 Rubik,sans-serif;cursor:pointer}
+.step button:disabled{color:var(--line);cursor:default}
+.step output{min-width:2ch;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.x{border:0;background:none;color:var(--soft);font-size:18px;cursor:pointer;width:34px;height:34px;border-radius:8px}
+.x:hover{background:var(--line)}
+.x.arm{color:#fff;background:var(--red);font-size:13px;width:auto;padding:0 8px}
+.add{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+input.f,textarea.f{font:16px Rubik,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input.f:focus,textarea.f:focus{outline:2px solid var(--ochre);outline-offset:0;border-color:transparent}
+.add input{flex:1}
+.day .row{display:grid;grid-template-columns:5.2em minmax(0,1fr) 34px;gap:10px;padding:10px 16px;border-top:1px solid var(--line);align-items:start}
+.day .row:first-child{border-top:0}
+.tm{font:400 22px/1.1 "Suez One",Rubik,serif;color:var(--red);border:0;background:none;padding:6px 0;width:100%;font-variant-numeric:tabular-nums}
+.row .w{border:0;background:none;font:500 16px Rubik,sans-serif;color:var(--ink);padding:4px 0;width:100%}
+.row .n{border:0;background:none;font:14px Rubik,sans-serif;color:var(--soft);padding:2px 0;width:100%}
+.row input:focus,.dhead input:focus{outline:2px solid var(--ochre);border-radius:6px}
+.dhead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dhead input[type=date]{font:14px Rubik,sans-serif;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--card);color:var(--ink);min-height:34px}
+.sample{font-size:13px;color:var(--soft);margin:-8px 0 16px}
+.tk{padding:14px 16px;display:grid;gap:6px}
+.tk .ti{font-weight:600;font-size:17px}
+.tk a{color:var(--red);font-weight:500;overflow-wrap:anywhere}
+.tk img{max-width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.tkform{display:grid;gap:10px;padding:16px;margin-bottom:18px}
+.tkform .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.filebtn{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.empty{color:var(--soft);padding:24px 16px;text-align:center}
+#notes{min-height:55vh;line-height:1.6;resize:vertical}
+.wx{display:grid;gap:0}
+.wrow{display:grid;grid-template-columns:5.5em 30px 2.6em minmax(0,1fr) 2.6em 3.2em;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.wrow:first-child{border-top:0}
+.wrow.trip{background:color-mix(in srgb,var(--ochre) 14%,transparent)}
+.wrow.trip .d::after{content:"בטיול";display:block;font-size:12px;color:var(--red);font-weight:500}
+.wrow .d{font-weight:500;white-space:nowrap}
+.wrow .d small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.lo{color:var(--cold);text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hi{color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.rng{position:relative;height:10px;background:var(--line);border-radius:6px}
+.rng i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(to left,var(--cold),var(--ochre),var(--red))}
+.rain{color:var(--soft);font-size:13px;white-space:nowrap;text-align:end}
+.wx svg{width:28px;height:28px}
+.tip{margin-top:16px;background:var(--tint);border-radius:12px;padding:14px 16px;font-size:15px}
+.tip a{color:var(--red);font-weight:500}
+.qb{border:0;background:none;color:var(--soft);font:500 15px Rubik,sans-serif;padding:6px 8px;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums;text-decoration:underline dotted;text-underline-offset:4px;white-space:nowrap}
+.qb:hover{background:var(--tint);color:var(--red)}
+.qi{width:4.2em;font:16px Rubik,sans-serif;padding:6px;border:2px solid var(--ochre);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
+.planbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 6px;font-weight:500}
+.dt{font:16px Rubik,sans-serif;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);min-height:40px}
+.dhead .dd{font:500 14px Rubik,sans-serif;color:var(--soft)}
+.row.sync{background:color-mix(in srgb,var(--ochre) 10%,transparent)}
+.row .sw{font-weight:500;padding:4px 0}
+.row .sn{font-size:14px;color:var(--soft)}
+.tag{font-size:12px;color:var(--red);text-decoration:none;border:1px solid currentColor;border-radius:10px;padding:1px 7px;align-self:start;margin-top:6px;white-space:nowrap}
+.sh{font:400 20px/1.2 "Suez One",Rubik,serif;margin:26px 0 10px}
+.fl{display:grid;gap:3px;font-size:13px;color:var(--soft)}
+.fx{display:grid;gap:10px;padding:14px 16px}
+.fx .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx .file{display:grid;gap:6px}
+.meta{font-size:14px;color:var(--red);font-weight:500}
+#sun{transition:transform .6s ease}
+@media(prefers-reduced-motion:reduce){#sun,.meter i,input[type=checkbox]::after{transition:none}}
+@media(max-width:600px){.wrow{grid-template-columns:4.6em 26px 2.3em minmax(0,1fr) 2.3em;padding:10px 12px}.rain{grid-column:1/-1;text-align:start;margin-top:-6px}#status{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g id="sun"><circle cx="980" cy="120" r="42" fill="#fff0c4" opacity=".9"/></g>
+<g id="city"></g>
+</svg>
+<div class="head">
+<h1>הטיול לרומא</h1>
+<p class="sub" id="sub">4 ימים · ביום 13–16° · בערב 3–5°</p>
+</div>
+</header>
+<nav aria-label="חלקי הטיול">
+<a href="#pack" data-v="pack">אריזה</a>
+<a href="#plan" data-v="plan">לו״ז</a>
+<a href="#tickets" data-v="tickets">כרטיסים</a>
+<a href="#notes" data-v="notes">הערות</a>
+<a href="#weather" data-v="weather">תחזית</a>
+<span id="status">נשמר בדפדפן הזה</span>
+</nav>
+
+<section class="view" id="v-pack">
+<div class="prog"><span class="count" id="count"></span><span class="meter"><i id="fill"></i></span><button class="btn" id="hideBtn" aria-pressed="false">הסתר ארוזים</button><button class="btn" id="reset">איפוס סימונים</button></div>
+<div class="grid" id="packList"></div>
+</section>
+
+<section class="view" id="v-plan">
+<h2 class="vt">לו״ז</h2>
+<div class="planbar"><label for="start">תאריך התחלה</label><input type="date" id="start" class="dt"></div>
+<p class="lead" id="planHint"></p>
+<div class="grid" id="planList"></div>
+<p><button class="btn main" id="addDay">+ הוסף יום</button></p>
+</section>
+
+<section class="view" id="v-tickets">
+<h2 class="vt">כרטיסים והזמנות</h2>
+<p class="lead">כל מה שיש לו תאריך מופיע גם בלו״ז, ביום המתאים.</p>
+<div class="grid" id="fixedTk"></div>
+<h3 class="sh">כרטיסים נוספים</h3>
+<form class="card tkform" id="tkForm">
+<div class="two"><input class="f" id="tkTitle" placeholder="שם (למשל: מוזיאוני הוותיקן)" aria-label="שם הכרטיס" required><input class="f" id="tkLink" type="url" placeholder="קישור (לא חובה)" aria-label="קישור"></div>
+<div class="two"><label class="fl"><span>תאריך</span><input class="f" id="tkDate" type="date"></label><label class="fl"><span>שעה</span><input class="f" id="tkTime" type="time"></label></div>
+<input class="f" id="tkNote" placeholder="הערה: מספר הזמנה, נקודת מפגש…" aria-label="הערה">
+<div class="filebtn"><input type="file" id="tkFile" accept="image/*,application/pdf" aria-label="קובץ"><span id="fileHint">תמונה או PDF</span></div>
+<div><button class="btn main" id="tkAdd">שמור כרטיס</button></div>
+</form>
+<div class="grid" id="tkList"></div>
+</section>
+
+<section class="view" id="v-notes">
+<h2 class="vt">הערות</h2>
+<p class="lead">מסעדות שהמליצו לך, כתובות, דברים לזכור. נשמר תוך כדי הקלדה.</p>
+<textarea class="f" id="notes" aria-label="הערות"></textarea>
+</section>
+
+<section class="view" id="v-weather">
+<h2 class="vt">תחזית לרומא</h2>
+<p class="lead"><span id="wxWhen">נכון ל־27.11.2026</span>. מינימום ומקסימום בכל יום, על אותו סרגל.</p>
+<div class="card wx" id="wx"></div>
+<div class="tip">ההפרש בין היום ללילה גדול, כ־10 מעלות. בערבים צריך את המעיל החם, ובימים עם טפטוף כדאי מטרייה. לתחזית מפורטת: <a href="https://www.google.com/search?q=%D7%9E%D7%96%D7%92+%D7%90%D7%95%D7%95%D7%99%D7%A8+%D7%A8%D7%95%D7%9E%D7%90">מזג אוויר ברומא</a>.</div>
+</section>
+
+<script>
+{
+const PACK=[
+{c:"מסמכים וכסף",items:[["דרכון","","בתוקף"],["כרטיס אשראי + גיבוי","2",""],["מזומן באירו","","סכום קטן"],["ביטוח נסיעות","",""],["כרטיסים לוותיקן ולקולוסיאום","","צילום מסך בטלפון"]]},
+{c:"ביגוד",items:[["חולצות","4",""],["חולצה מכופתרת","1","לארוחת ערב במסעדה"],["מכנסיים","2","אחד מהם ג׳ינס כהה או צ׳ינו"],["סוודרים / פליז","2","לשכבות בערב"],["מעיל חם עמיד למים","1","בערב 3–5 מעלות"],["צעיף","1",""],["גופיות / חולצה תרמית","3","כשכבה תחתונה"],["תחתונים","6","כולל רזרבה"],["זוגות גרביים","6","כולל רזרבה"],["פיג׳מה","1",""],["נעלי ספורט נקיות ופשוטות","1","לנקות לפני הטיסה"],["מעיל גשם דק מתקפל","1","רק אם המעיל לא עמיד למים"]]},
+{c:"אלקטרוניקה",items:[["טלפון + מטען","",""],["מתאם לשקע","1","לתקע ישראלי בן 3 פינים"],["סוללה ניידת","1",""],["אוזניות","",""],["eSIM / חבילת גלישה","","להפעיל לפני הטיסה"]]},
+{c:"היגיינה",items:[["מברשת שיניים ומשחה","",""],["שמפו","","עד 100 מ״ל בתיק יד"],["דאודורנט","",""],["תרופות אישיות","",""]]},
+{c:"תיק יומי",items:[["מטרייה מתקפלת","1",""],["תיק צד עם רוכסן","1","נגד כייסים"],["בקבוק מים רב־פעמי","1","למלא בברזיות ברחוב"]]}
+];
+const WX=[["שישי","27.11",16,8.3,40,"rain","2026-11-27"],["שבת","28.11",15,7.5,0,"sun","2026-11-28"],["ראשון","29.11",14.9,4.6,0,"sun","2026-11-29"],["שני","30.11",13.6,4.4,10,"cloud","2026-11-30"],["שלישי","1.12",13.8,4.6,25,"rain","2026-12-01"],["רביעי","2.12",13.8,3,5,"sun","2026-12-02"],["חמישי","3.12",13.3,2.8,0,"sun","2026-12-03"],["שישי","4.12",12.5,2.6,15,"cloud","2026-12-04"]];
+
+const KEY="rome-trip-v2",OLD="rome-pack-v1";
+const isD=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||"");
+const fresh=()=>({on:{},extra:{},qty:{},hide:false,days:[{items:[]},{items:[]},{items:[]},{items:[]}],start:"",autoStart:true,tk:{out:{},ret:{},stay:{}},tickets:[],notes:""});
+let st=fresh();
+const adopt=o=>{const b=fresh();if(!o||typeof o!=="object")return b;for(const k in b)if(k in o&&o[k]!=null)b[k]=o[k];
+if(o.sample)b.days=fresh().days;
+b.days=(Array.isArray(b.days)?b.days:[]).map(d=>({items:Array.isArray(d&&d.items)?d.items:[]}));if(!b.days.length)b.days=fresh().days;
+if(!b.start&&!o.sample&&Array.isArray(o.days)&&o.days[0]&&isD(o.days[0].date))b.start=o.days[0].date;
+if(!b.tk||typeof b.tk!=="object")b.tk={};for(const k of["out","ret","stay"])if(!b.tk[k]||typeof b.tk[k]!=="object")b.tk[k]={};
+b.tickets=Array.isArray(b.tickets)?b.tickets:[];return b};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null")||JSON.parse(localStorage.getItem(OLD)||"null");if(s)st=adopt(s)}catch(e){}
+const esc=t=>String(t??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const status=t=>{$("status").textContent=t};
+
+let ref=null,assets=null,timer=0,writing=false,dirty=false;
+/* files: Claude asset store, or this device (IndexedDB) */
+const urls={};let idbP=null;
+const idb=()=>idbP||(idbP=new Promise((ok,no)=>{try{const r=indexedDB.open("rome-trip",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+const idbDo=(mode,fn)=>idb().then(d=>new Promise((ok,no)=>{const t=d.transaction("files",mode),q=fn(t.objectStore("files"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+const hasIDB=typeof indexedDB!=="undefined";
+const canUp=()=>!!assets||hasIDB;
+async function uploadFile(file){
+if(assets){const r=await assets.upload(file);return {id:r.id,name:file.name,type:r.contentType||file.type}}
+const id="L"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await idbDo("readwrite",o=>o.put(file,id));urls[id]=URL.createObjectURL(file);return {id,name:file.name,type:file.type,local:true}}
+function dropFile(f){if(!f)return;if(f.local){idbDo("readwrite",o=>o.delete(f.id)).catch(()=>{})}else if(assets)assets.delete(f.id).catch(()=>{})}
+const srcOf=f=>f.local?(urls[f.id]||""):"/_blob/"+encodeURIComponent(f.id);
+async function loadLocalFiles(){const fs=[st.tk.out.file,st.tk.ret.file,st.tk.stay.file,...st.tickets.map(t=>t.file)].filter(f=>f&&f.local&&!urls[f.id]);if(!fs.length||!hasIDB)return;for(const f of fs){try{const b=await idbDo("readonly",o=>o.get(f.id));if(b)urls[f.id]=URL.createObjectURL(b)}catch(e){}}renderFixed();renderTickets()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(ref){dirty=true;clearTimeout(timer);timer=setTimeout(flush,700)}}
+async function flush(){if(writing||!dirty)return;writing=true;dirty=false;status("שומר…");try{await ref.set(JSON.parse(JSON.stringify(st)));status("נשמר בחשבון")}catch(e){status("לא נשמר בחשבון, נשמר בדפדפן")}writing=false;if(dirty)flush()}
+
+/* packing */
+const qtyOf=r=>st.qty[r[3]]??(r[1]?+r[1]:1);
+const shift=(obj,g,x)=>{const out={};for(const k in obj){const m=k.match(/^x(\d+)-(\d+)$/);if(m&&+m[1]===g){const i=+m[2];if(i<x)out[k]=obj[k];else if(i>x)out[`x${g}-${i-1}`]=obj[k]}else out[k]=obj[k]}return out};
+let editQ=null;
+function renderPack(){
+const L=$("packList");
+L.innerHTML=PACK.map((g,gi)=>{
+const rows=g.items.map((it,ii)=>[it[0],it[1],it[2],`${gi}-${ii}`,-1]).concat((st.extra[gi]||[]).map((n,k)=>[n,"","",`x${gi}-${k}`,k]));
+const done=rows.filter(r=>st.on[r[3]]).length;
+return `<section class="card${done===rows.length?" done":""}"><h3>${esc(g.c)}<small>${done} מתוך ${rows.length}</small></h3><ul>${rows.map(r=>{const q=qtyOf(r);return `<li class="${st.on[r[3]]?"on":""}"><label class="it"><input type="checkbox" data-k="${r[3]}" ${st.on[r[3]]?"checked":""}><span class="name">${esc(r[0])}${r[2]?`<span class="note">${esc(r[2])}</span>`:""}</span></label>${editQ===r[3]?`<input class="qi" id="qi" data-qk="${r[3]}" type="number" min="1" max="99" inputmode="numeric" value="${q}" aria-label="כמות">`:`<button class="qb" data-qb="${r[3]}" aria-label="כמות ${q}, לחץ לשינוי">×${q}</button>`}${r[4]>=0?`<button class="x" data-g="${gi}" data-x="${r[4]}" aria-label="מחק">×</button>`:"<span></span>"}</li>`}).join("")}</ul><form class="add" data-g="${gi}"><input class="f" id="add${gi}" placeholder="להוסיף פריט…" aria-label="פריט חדש"><button class="btn main">הוסף</button></form></section>`}).join("");
+const all=L.querySelectorAll("input[type=checkbox]"),n=all.length,d=[...all].filter(c=>c.checked).length;
+$("count").textContent=`${d} / ${n} ארוזים`;
+const p=n?d/n:0;$("fill").style.width=p*100+"%";$("sun").style.transform=`translateY(${(1-p)*80-60}px)`;
+document.body.classList.toggle("hide",st.hide);$("hideBtn").setAttribute("aria-pressed",st.hide);
+}
+const PL=$("packList");
+const commitQ=el=>{if(editQ===null)return;const v=parseInt(el.value,10);if(v>=1)st.qty[editQ]=Math.min(99,v);editQ=null;save();renderPack()};
+PL.addEventListener("focusout",e=>{if(e.target.id==="qi")commitQ(e.target)});
+PL.addEventListener("keydown",e=>{if(e.target.id!=="qi")return;if(e.key==="Enter"){e.preventDefault();e.target.blur()}else if(e.key==="Escape"){editQ=null;renderPack()}});
+PL.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)st.on[k]=1;else delete st.on[k];save();renderPack()});
+PL.addEventListener("click",e=>{
+const q=e.target.closest("[data-qb]");
+if(q){editQ=q.dataset.qb;renderPack();const i=$("qi");if(i){i.focus();i.select()}return}
+const b=e.target.closest(".x");if(!b)return;const g=+b.dataset.g,x=+b.dataset.x;const arr=st.extra[g]||[];arr.splice(x,1);
+st.on=shift(st.on,g,x);st.qty=shift(st.qty,g,x);st.extra[g]=arr;save();renderPack()});
+PL.addEventListener("submit",e=>{e.preventDefault();const g=+e.target.dataset.g,v=e.target.querySelector("input").value.trim();if(!v)return;(st.extra[g]=st.extra[g]||[]).push(v);save();renderPack();$("add"+g).focus()});
+$("hideBtn").addEventListener("click",()=>{st.hide=!st.hide;save();renderPack()});
+const arm=(btn,label,fn)=>{if(btn.dataset.arm){fn();return}btn.dataset.arm=1;const t=btn.textContent;btn.textContent=label;btn.classList.add("arm");setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.textContent=t;btn.classList.remove("arm")}},3000)};
+$("reset").addEventListener("click",e=>arm(e.currentTarget,"בטוח? לחץ שוב",()=>{st.on={};save();renderPack();const r=$("reset");delete r.dataset.arm;r.textContent="איפוס סימונים";r.classList.remove("arm")}));
+
+/* dates */
+const WD=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const addD=(x,n)=>{const d=new Date(x+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const fmt=x=>{const d=new Date(x+"T00:00:00Z");return `${WD[d.getUTCDay()]} ${d.getUTCDate()}.${d.getUTCMonth()+1}`};
+const diff=(a,b)=>Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/864e5);
+const byT=(a,b)=>(a.t||a.s||"99").localeCompare(b.t||b.s||"99");
+function synced(){const r=[],T=st.tk,nm=T.stay.name||"לינה";
+const fl=(o,l)=>{if(isD(o.date))r.push({d:o.date,t:o.time||"",w:l+(o.num?" · "+o.num:""),n:o.note||""})};
+fl(T.out,"טיסה הלוך");fl(T.ret,"טיסה חזור");
+if(isD(T.stay.in))r.push({d:T.stay.in,t:"",s:"15:00",w:"צ׳ק־אין · "+nm,n:T.stay.address||""});
+if(isD(T.stay.out))r.push({d:T.stay.out,t:"",s:"10:00",w:"צ׳ק־אאוט · "+nm,n:""});
+for(const x of st.tickets)if(isD(x.date))r.push({d:x.date,t:x.time||"",w:x.title,n:x.note||""});
+return r}
+function afterDates(){
+if(st.autoStart!==false&&isD(st.tk.out.date))st.start=st.tk.out.date;
+if(isD(st.start)&&isD(st.tk.ret.date)){const n=diff(st.start,st.tk.ret.date)+1;if(n>=1&&n<=30){while(st.days.length<n)st.days.push({items:[]});while(st.days.length>n&&!st.days[st.days.length-1].items.length)st.days.pop()}}
+}
+
+/* plan */
+function renderPlan(){
+const has=isD(st.start),sy=synced();
+$("start").value=has?st.start:"";
+let hint=has?"":"כדי שהכרטיסים יופיעו ביום הנכון, צריך תאריך התחלה. הוא נקבע לבד לפי תאריך הטיסה הלוך.";
+if(has){const last=addD(st.start,st.days.length-1),out=sy.filter(x=>x.d<st.start||x.d>last);if(out.length)hint=`יש כרטיסים בתאריכים שלא בימי הטיול: ${out.map(x=>x.w+" ("+fmt(x.d)+")").join(", ")}`}
+$("planHint").textContent=hint;$("planHint").hidden=!hint;
+$("planList").innerHTML=st.days.map((d,di)=>{const date=has?addD(st.start,di):"";
+const rows=d.items.map((it,ii)=>({...it,ii})).concat(date?sy.filter(x=>x.d===date).map(x=>({...x,sync:1})):[]).sort(byT);
+return `<section class="card day"><h3 class="dhead"><span>יום ${di+1}${date?` <span class="dd">${esc(fmt(date))}</span>`:""}</span><button class="x" data-dday="${di}" aria-label="מחק את יום ${di+1}">×</button></h3><div>${rows.map(it=>it.sync?`<div class="row sync"><span class="tm">${esc(it.t)}</span><div><div class="sw">${esc(it.w)}</div>${it.n?`<div class="sn">${esc(it.n)}</div>`:""}</div><a class="tag" href="#tickets">כרטיס</a></div>`:`<div class="row"><input class="tm" type="text" inputmode="numeric" placeholder="--:--" data-p="${di}-${it.ii}-t" value="${esc(it.t)}" aria-label="שעה"><div><input class="w" data-p="${di}-${it.ii}-w" value="${esc(it.w)}" placeholder="מה עושים" aria-label="פעילות"><input class="n" data-p="${di}-${it.ii}-n" value="${esc(it.n)}" placeholder="הערה" aria-label="הערה"></div><button class="x" data-del="${di}-${it.ii}" aria-label="מחק">×</button></div>`).join("")||`<p class="empty">עוד אין תוכנית ליום הזה</p>`}</div><form class="add" data-day="${di}"><input class="f" placeholder="להוסיף פעילות…" aria-label="פעילות חדשה"><button class="btn main">הוסף</button></form></section>`}).join("");
+if(WXL)renderWx(WXL);
+}
+const PN=$("planList");
+PN.addEventListener("input",e=>{const p=e.target.dataset.p;if(!p)return;const [d,i,f]=p.split("-");st.days[d].items[i][f]=e.target.value;save()});
+PN.addEventListener("change",e=>{if(e.target.classList.contains("tm")&&e.target.dataset.p){const d=+e.target.dataset.p.split("-")[0];st.days[d].items.sort(byT);save();renderPlan()}});
+PN.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){const [d,i]=b.dataset.del.split("-").map(Number);st.days[d].items.splice(i,1);save();renderPlan();return}
+const dd=e.target.closest("[data-dday]");if(!dd)return;const di=+dd.dataset.dday,go=()=>{st.days.splice(di,1);if(!st.days.length)st.days.push({items:[]});save();renderPlan()};if(st.days[di].items.length)arm(dd,"למחוק את היום?",go);else go()});
+PN.addEventListener("submit",e=>{e.preventDefault();const d=+e.target.dataset.day,v=e.target.querySelector("input").value.trim();if(!v)return;st.days[d].items.push({t:"",w:v,n:""});save();renderPlan();const f=PN.querySelector(`form[data-day="${d}"] input`);if(f)f.focus()});
+$("addDay").addEventListener("click",()=>{st.days.push({items:[]});save();renderPlan()});
+$("start").addEventListener("change",e=>{st.start=e.target.value;st.autoStart=!e.target.value;save();renderPlan()});
+
+/* tickets */
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+const fileHtml=(f,alt)=>{if(!f)return"";const src=srcOf(f);if(!src)return f.local?`<span class="note">הקובץ שמור במכשיר אחר</span>`:"";return /^image\//.test(f.type)?`<a href="${src}"><img src="${src}" alt="${esc(alt)}"></a>`:`<a href="${src}">פתח את ${esc(f.name)}</a>`};
+const FL=[["date","date","תאריך"],["time","time","שעת המראה"],["num","text","מספר טיסה"]];
+const FIX=[{k:"out",title:"טיסה הלוך",two:FL},{k:"ret",title:"טיסה חזור",two:FL},{k:"stay",title:"לינה",one:[["name","text","שם המלון או הדירה"],["address","text","כתובת"]],two:[["in","date","צ׳ק־אין"],["out","date","צ׳ק־אאוט"]]}];
+const fld=(k,[f,type,l])=>`<label class="fl"><span>${l}</span><input class="f" type="${type}" data-fx="${k}.${f}" value="${esc(st.tk[k][f])}"></label>`;
+function renderFixed(){
+$("fixedTk").innerHTML=FIX.map(F=>{const o=st.tk[F.k],u=safeUrl(o.link);
+return `<section class="card"><h3>${F.title}<small>${F.k==="stay"?(isD(o.in)?esc(fmt(o.in)):""):(isD(o.date)?esc(fmt(o.date))+(o.time?" · "+esc(o.time):""):"")}</small></h3><div class="fx">${(F.one||[]).map(x=>fld(F.k,x)).join("")}<div class="two">${F.two.map(x=>fld(F.k,x)).join("")}${F.k==="stay"?"":`<span></span>`}</div><label class="fl"><span>הערה</span><input class="f" data-fx="${F.k}.note" value="${esc(o.note)}" placeholder="${F.k==="stay"?"קוד כניסה, טלפון…":"טרמינל, מספר הזמנה, כבודה…"}"></label><label class="fl"><span>קישור</span><input class="f" type="url" data-fx="${F.k}.link" value="${esc(o.link)}" placeholder="https://"></label>${u?`<a href="${esc(u)}">פתח קישור</a>`:""}<div class="file">${o.file?fileHtml(o.file,F.title)+`<div><button class="btn" data-frm="${F.k}">הסר קובץ</button></div>`:(canUp()?`<span class="fl"><span>כרטיס, אישור הזמנה (תמונה או PDF)</span><input type="file" data-fup="${F.k}" accept="image/*,application/pdf"></span>`:"")}</div></div></section>`}).join("");
+}
+const FT=$("fixedTk");
+FT.addEventListener("input",e=>{const p=e.target.dataset.fx;if(!p)return;const [k,f]=p.split(".");st.tk[k][f]=e.target.value;if((k==="out"||k==="ret")&&f==="date")afterDates();save();renderPlan()});
+FT.addEventListener("change",async e=>{const p=e.target.dataset.fx;if(p){renderFixed();return}const k=e.target.dataset.fup;if(!k||!canUp())return;const file=e.target.files[0];if(!file)return;e.target.disabled=true;try{st.tk[k].file=await uploadFile(file);save()}catch(err){alertLine(e.target,"ההעלאה נכשלה, נסה שוב")}renderFixed()});
+FT.addEventListener("click",e=>{const b=e.target.closest("[data-frm]");if(!b)return;arm(b,"להסיר?",()=>{const k=b.dataset.frm,f=st.tk[k].file;st.tk[k].file=null;save();renderFixed();dropFile(f)})});
+const alertLine=(el,t)=>{const s=document.createElement("span");s.className="meta";s.textContent=t;el.after(s)};
+function renderTickets(){
+const L=$("tkList");
+if(!st.tickets.length){L.innerHTML="";return}
+L.innerHTML=st.tickets.map((t,i)=>{const u=safeUrl(t.link);
+return `<section class="card"><div class="tk"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><span class="ti">${esc(t.title)}</span><button class="x" data-tdel="${i}" aria-label="מחק כרטיס">×</button></div>${isD(t.date)?`<span class="meta">${esc(fmt(t.date))}${t.time?" · "+esc(t.time):""}</span>`:""}${t.note?`<span class="note" style="font-size:15px">${esc(t.note)}</span>`:""}${fileHtml(t.file,t.title)}${u?`<a href="${esc(u)}">פתח קישור</a>`:""}</div></section>`}).join("");
+}
+$("tkList").addEventListener("click",e=>{const b=e.target.closest("[data-tdel]");if(!b)return;arm(b,"למחוק?",()=>{const i=+b.dataset.tdel,t=st.tickets[i];st.tickets.splice(i,1);save();renderTickets();renderPlan();dropFile(t.file)})});
+$("tkForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("tkTitle").value.trim();if(!title)return;const file=$("tkFile").files[0];const btn=$("tkAdd");let f=null;
+if(file){if(!canUp()){$("fileHint").textContent="אין אפשרות לשמור קובץ כאן";return}btn.disabled=true;btn.textContent="שומר…";try{f=await uploadFile(file)}catch(err){$("fileHint").textContent="ההעלאה נכשלה. אפשר לנסות שוב או לשמור קישור";btn.disabled=false;btn.textContent="שמור כרטיס";return}}
+st.tickets.push({title,date:$("tkDate").value,time:$("tkTime").value,link:$("tkLink").value.trim(),note:$("tkNote").value.trim(),file:f});st.tickets.sort((a,b)=>((a.date||"9")+(a.time||"")).localeCompare((b.date||"9")+(b.time||"")));save();renderTickets();renderPlan();e.target.reset();$("fileHint").textContent="תמונה או PDF";btn.disabled=false;btn.textContent="שמור כרטיס"});
+
+/* notes */
+$("notes").addEventListener("input",e=>{st.notes=e.target.value;save()});
+
+/* weather */
+const icon=k=>k==="sun"?`<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="6" fill="#e8a33d"/><g stroke="#e8a33d" stroke-width="2" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="14" y1="3" x2="14" y2="5.5" transform="rotate(${a} 14 14)"/>`).join("")}</g></svg>`:`<svg viewBox="0 0 28 28"><path d="M8 20h12a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 1 8z" style="fill:light-dark(#b9b3ad,#6e6863)"/>${k==="rain"?`<g stroke="#3c6fb0" stroke-width="2" stroke-linecap="round"><line x1="10" y1="22" x2="9" y2="25"/><line x1="15" y1="22" x2="14" y2="25"/><line x1="20" y1="22" x2="19" y2="25"/></g>`:""}</svg>`;
+const MIN=0,MAX=18,pos=v=>(v-MIN)/(MAX-MIN)*100;
+function renderWx(list){
+const inTrip=x=>isD(st.start)&&x>=st.start&&x<=addD(st.start,st.days.length-1);
+$("wx").innerHTML=list.map(w=>`<div class="wrow${w[6]&&inTrip(w[6])?" trip":""}"><span class="d">${w[0]}<small>${w[1]}</small></span>${icon(w[5])}<span class="lo">${Math.round(w[3])}°</span><span class="rng"><i style="right:${pos(w[3])}%;width:${Math.max(2,pos(w[2])-pos(w[3]))}%"></i></span><span class="hi">${Math.round(w[2])}°</span><span class="rain">${w[4]?`גשם ${w[4]}%`:"יבש"}</span></div>`).join("");
+const hi=list.map(w=>w[2]),lo=list.map(w=>w[3]);
+$("sub").textContent=`${st.days.length} ימים · ביום ${Math.round(Math.min(...hi))}–${Math.round(Math.max(...hi))}° · בלילה ${Math.round(Math.min(...lo))}–${Math.round(Math.max(...lo))}°`;
+}
+var WXL=WX;renderWx(WXL);
+const kind=c=>c<=1?"sun":(c<=3||c===45||c===48)?"cloud":"rain";
+if(typeof fetch==="function")fetch("https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=10").then(r=>r.ok?r.json():Promise.reject()).then(j=>{const D=j.daily;if(!D||!Array.isArray(D.time))return;
+WXL=D.time.map((t,i)=>{const d=new Date(t+"T00:00:00Z");return [WD[d.getUTCDay()],`${d.getUTCDate()}.${d.getUTCMonth()+1}`,+D.temperature_2m_max[i],+D.temperature_2m_min[i],Math.round(+D.precipitation_probability_max[i]||0),kind(+D.weather_code[i]),t]}).filter(w=>isFinite(w[2])&&isFinite(w[3]));
+if(!WXL.length)return;renderWx(WXL);const n=new Date();$("wxWhen").textContent=`מתעדכן אוטומטית · עודכן ב־${n.getHours()}:${String(n.getMinutes()).padStart(2,"0")}`}).catch(()=>{});
+
+/* views */
+const VIEWS=["pack","plan","tickets","notes","weather"];
+function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"pack";for(const x of VIEWS)$("v-"+x).classList.toggle("on",x===v);document.querySelectorAll("nav a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+window.addEventListener("hashchange",show);
+function renderAll(){renderPack();renderPlan();renderFixed();renderTickets();if(document.activeElement!==$("notes"))$("notes").value=st.notes}
+
+/* skyline */
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const far="light-dark(#d9825a,#4a2128)",mid="light-dark(#b8532f,#3a1a1e)",near="light-dark(#7a2a1a,#24110f)",pine="light-dark(#2f4a36,#142019)";
+let g=`<path d="M0 170 Q300 140 600 165 T1200 155 V230 H0Z" style="fill:${far}" opacity=".7"/>`;
+g+=`<g style="fill:${mid}"><rect x="760" y="140" width="130" height="60"/><path d="M780 140 Q825 70 870 140Z"/><rect x="820" y="72" width="10" height="16"/><circle cx="825" cy="68" r="5"/></g>`;
+g+=`<path d="M120 120 H460 V200 H120Z" style="fill:${mid}"/><path d="M380 120 L460 100 V200 H380Z" style="fill:${near}" opacity=".35"/>`;
+for(let r=0;r<3;r++)for(let i=0;i<12;i++){const x=132+i*27,y=130+r*24;g+=`<path d="M${x} ${y+18} V${y+8} Q${x+8} ${y} ${x+16} ${y+8} V${y+18}Z" style="fill:light-dark(#f2b07a,#5e2a25)" opacity=".85"/>`}
+for(let i=0;i<14;i++){const w=50+rnd()*60,h=30+rnd()*45,x=i*90-20;g+=`<rect x="${x}" y="${230-h}" width="${w}" height="${h}" style="fill:${near}"/>`;for(let k=0;k<3;k++)g+=`<rect x="${x+8+k*16}" y="${236-h}" width="7" height="10" style="fill:light-dark(#f7c77a,#c98a4a)" opacity=".55"/>`}
+for(const [x,y] of [[60,150],[540,140],[700,150],[1080,138],[1160,152]])g+=`<rect x="${x-3}" y="${y}" width="6" height="${230-y}" style="fill:${pine}"/><ellipse cx="${x}" cy="${y}" rx="44" ry="16" style="fill:${pine}"/><ellipse cx="${x-8}" cy="${y-6}" rx="26" ry="9" style="fill:light-dark(#3f6149,#1d2c22)"/>`;
+for(const x of [500,640,940,1010])g+=`<path d="M${x} 230 Q${x-11} 180 ${x} 130 Q${x+11} 180 ${x} 230Z" style="fill:${pine}"/>`;
+$("city").innerHTML=g;
+
+renderAll();show();
+
+/* account storage */
+(async()=>{
+loadLocalFiles();
+if(!window.claude||typeof window.claude.use!=="function"){status("נשמר במכשיר הזה");return}
+try{
+assets=await window.claude.use("assets");
+if(!canUp()){$("tkFile").hidden=true;$("fileHint").textContent="אין אפשרות לשמור קבצים כאן, אפשר לשמור קישור"}renderFixed();
+const db=await window.claude.use("db"),user=await window.claude.use("user");
+const uid=user?await user.id():null;
+if(!db||!uid)return;
+const r=db.doc(`data/users/${uid}/trip`);
+const t=setTimeout(()=>status("השמירה בחשבון לא זמינה כרגע"),10000);
+const snap=await r.get();clearTimeout(t);
+ref=r;
+if(snap.exists){st=adopt(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}renderAll();loadLocalFiles();status("נשמר בחשבון")}
+else{dirty=true;flush()}
+}catch(e){status("נשמר בדפדפן הזה")}
+})();
+}
+</script>
+</body>
+</html>
